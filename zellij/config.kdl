@@ -42,6 +42,12 @@ keybinds clear-defaults=true {
         bind "x" { CloseFocus; SwitchToMode "locked"; }
         bind "z" { TogglePaneFrames; SwitchToMode "locked"; }
         bind "tab" { SwitchFocus; }
+        bind "a" { NewFloatingPane; SwitchToMode "locked"; }
+        bind "g" { IgnorePaneOutput; SwitchToMode "locked"; }
+        bind "Shift s" { ToggleStackListOrientation; SwitchToMode "locked"; }
+        bind "u" { MutePane; SwitchToMode "locked"; }
+        bind "v" { WatchPane; SwitchToMode "locked"; }
+        bind "Shift z" { ToggleBars; SwitchToMode "locked"; }
     }
     tab {
         bind "left" { GoToPreviousTab; }
@@ -70,6 +76,9 @@ keybinds clear-defaults=true {
         bind "t" { SwitchToMode "normal"; }
         bind "x" { CloseTab; SwitchToMode "locked"; }
         bind "tab" { ToggleTab; }
+        bind "space" { NextSwapLayout; }
+        bind "Shift space" { PreviousSwapLayout; }
+        bind "u" { MuteTab; SwitchToMode "locked"; }
     }
     resize {
         bind "left" { Resize "Increase left"; }
@@ -173,6 +182,13 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "locked"
         }
+        bind "left" { GoToPreviousSession; SwitchToMode "locked"; }
+        bind "right" { GoToNextSession; SwitchToMode "locked"; }
+        bind "i" { ToggleSessionCard; SwitchToMode "locked"; }
+        bind "n" { GoToNextAttention; SwitchToMode "locked"; }
+        bind "r" { SwitchToMode "renamesession"; SessionNameInput 0; }
+        bind "u" { MuteSession; SwitchToMode "locked"; }
+        bind "tab" { ToggleSession; SwitchToMode "locked"; }
     }
     shared_among "normal" "locked" {
         bind "Alt Shift left" { MoveFocusOrTab "left"; }
@@ -195,22 +211,22 @@ keybinds clear-defaults=true {
         bind "Alt p" { TogglePaneInGroup; }
         bind "Alt Shift p" { ToggleGroupMarking; }
     }
-    shared_except "locked" "renametab" "renamepane" {
+    shared_except "locked" "renametab" "renamepane" "renamesession" {
         bind "Ctrl g" { SwitchToMode "locked"; }
     }
     shared_except "locked" "entersearch" {
         bind "enter" { SwitchToMode "locked"; }
     }
-    shared_except "locked" "entersearch" "renametab" "renamepane" {
+    shared_except "locked" "entersearch" "renametab" "renamepane" "renamesession" {
         bind "esc" { SwitchToMode "locked"; }
     }
-    shared_except "locked" "entersearch" "search" "renametab" "renamepane" "session" {
+    shared_except "locked" "entersearch" "search" "renametab" "renamepane" "session" "renamesession" {
         bind "o" { SwitchToMode "session"; }
     }
-    shared_except "locked" "scroll" "entersearch" "search" "renametab" "renamepane" "move" {
+    shared_except "locked" "scroll" "entersearch" "search" "renametab" "renamepane" "move" "renamesession" {
         bind "m" { SwitchToMode "move"; }
     }
-    shared_except "locked" "tab" "entersearch" "renametab" "renamepane" {
+    shared_except "locked" "tab" "entersearch" "renametab" "renamepane" "renamesession" {
         bind "t" { SwitchToMode "tab"; }
     }
     shared_among "normal" "resize" "tab" "scroll" "prompt" "tmux" {
@@ -219,7 +235,7 @@ keybinds clear-defaults=true {
     shared_among "normal" "resize" "search" "move" "prompt" "tmux" {
         bind "s" { SwitchToMode "scroll"; }
     }
-    shared_except "locked" "resize" "pane" "tab" "entersearch" "renametab" "renamepane" {
+    shared_except "locked" "resize" "pane" "tab" "entersearch" "renametab" "renamepane" "renamesession" {
         bind "r" { SwitchToMode "resize"; }
     }
     shared_among "scroll" "search" {
@@ -256,29 +272,42 @@ keybinds clear-defaults=true {
     renamepane {
         bind "esc" { UndoRenamePane; SwitchToMode "pane"; }
     }
+    renamesession {
+        bind "Ctrl c" { SwitchToMode "locked"; }
+        bind "esc" { UndoRenameSession; SwitchToMode "session"; }
+    }
 }
 
 plugins {
     about location="zellij:about"
-    compact-bar location="zellij:compact-bar" {
+    compact-bar location="zellij:bars" {
+        role "compact-bar"
         tooltip "Alt /"
     }
     configuration location="zellij:configuration"
+    context-menu location="zellij:context-menu"
     filepicker location="zellij:strider" {
         cwd "/"
     }
     plugin-manager location="zellij:plugin-manager"
+    prompt location="zellij:prompt"
     session-manager location="zellij:session-manager"
-    status-bar location="zellij:status-bar"
+    status-bar location="zellij:bars" {
+        role "status-bar"
+    }
     strider location="zellij:strider"
-    tab-bar location="zellij:tab-bar"
+    tab-bar location="zellij:bars" {
+        role "tab-bar"
+    }
     welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
 }
 
 load_plugins {
-    zellij:link
+    "zellij:bars" {
+        role "link"
+    }
 }
 
 web_client {
