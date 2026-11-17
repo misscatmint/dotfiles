@@ -4,3 +4,6 @@ shell-integration-features = ssh-env,ssh-terminfo,sudo
 window-height = 44
 window-width = 130
 window-padding-color = extend
+window-theme = dark
+# Ghostty 1.4.0 reports light mode to apps unless light and dark themes differ
+theme = light:stock-light,dark:stock-dark
