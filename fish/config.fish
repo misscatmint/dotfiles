@@ -17,7 +17,7 @@ end
 if not set -q SSH_AUTH_SOCK
     and set -q XDG_RUNTIME_DIR
     and test -S $XDG_RUNTIME_DIR/openssh_agent
-    set -gx SSH_AUTH_SOCK $XDG_RUNTIME_DIR/openssh_agent
+    set -x SSH_AUTH_SOCK $XDG_RUNTIME_DIR/openssh_agent
 end
 
 if status is-interactive
