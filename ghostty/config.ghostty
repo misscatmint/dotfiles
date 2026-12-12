@@ -1,7 +1,11 @@
+adjust-cell-height = 10%
 copy-on-select = clipboard
+font-family = Iosevka
+font-feature = ss08
+font-size = 14
 shell-integration-features = ssh-env,ssh-terminfo,sudo
-window-height = 44
-window-width = 160
+window-height = 42
+window-width = 180
 window-padding-color = extend
 window-theme = dark
 # Ghostty 1.4.0 reports light mode to apps unless light and dark themes differ
